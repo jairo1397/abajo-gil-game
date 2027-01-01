@@ -1,0 +1,14 @@
+{
+  "name": "descenso-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/sim.test.js",
+    "vendor": "esbuild tools/three-entry.js --bundle --minify --format=esm --outfile=vendor/three.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "three": "0.188.0"
+  }
+}
