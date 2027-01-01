@@ -21,8 +21,8 @@ En **Settings → Pages**, elige *Deploy from a branch*, rama `main`, carpeta `/
 
 ## Dónde está cada cosa
 
-- `src/track.js`: curvas, rutas, rampas, huecos, rocas y objetos.
-- `src/sim.js`: física, trucos, golpes y rivales. Los valores de manejo están en `TUNE`.
+- `src/track.js`: curvas, rutas (ancho, separación y altura), rampas, huecos, rocas y objetos.
+- `src/sim.js`: física, trucos, golpes y rivales. Los valores de manejo están en `TUNE`; `crashSpeed` es la fuerza (m/s) desde la que un choque tira al corredor.
 - `src/world.js`: lo que se ve de la montaña. `src/rider.js`: bicicleta y corredor.
 - `src/input.js`: controles. `src/audio.js`: sonido. `src/main.js`: cámaras, marcador y menús.
 - `vendor/three.js`: Three.js 0.188.0 reducido (licencia MIT). Se regenera con `npm install && npm run vendor`.

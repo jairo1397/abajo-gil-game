@@ -14,7 +14,7 @@
 <canvas id="view"></canvas>
 <div id="hud">
   <div id="zone"></div>
-  <div class="panel tl"><b id="place">6</b><span>PUESTO<em>/ 6</em></span></div>
+  <div class="panel tl"><b id="place">8</b><span>PUESTO<em>/ 8</em></span></div>
   <div class="panel tr"><span>TIEMPO</span><em id="time">0:00.00</em></div>
   <div id="track"></div>
   <div class="panel bl"><span>ENERGÍA</span><div class="meter"><div id="bar"></div></div><small id="sprintTxt">SPRINT LISTO</small></div>
@@ -42,12 +42,14 @@
   <label>Sensibilidad táctil<input type="range" id="optSens" min="0.6" max="1.6" step="0.1"></label>
   <label>Desenfoque y vibración<input type="checkbox" id="optMotion"></label>
   <label>Sonido<input type="checkbox" id="optSound"></label>
+  <label>Música<input type="checkbox" id="optMusic"></label>
   <button class="go" data-go="back">Listo</button></div></section>
 <section class="screen" id="help" hidden><div class="card wide"><h2>Cómo se juega</h2>
   <p>Los trucos dan energía, la energía da velocidad y la velocidad te deja alcanzar y golpear rivales.</p>
   <table class="t-touch"><tr><th>Girar</th><td>Desliza el pulgar izquierdo</td></tr><tr><th>Pedalear</th><td>Automático</td></tr><tr><th>Saltar</th><td>Mantén SALTO y suelta; en una rampa salta solo</td></tr><tr><th>Trucos</th><td>En el aire, TRUCO con el pulgar izquierdo arriba, abajo, a un lado o suelto</td></tr><tr><th>Golpear</th><td>GOLPE del lado del rival</td></tr><tr><th>Caídas</th><td>Toca ¡ARRIBA! varias veces para volver antes</td></tr></table>
   <table class="t-keys"><tr><th></th><td>Teclado</td><td>Mando</td></tr><tr><th>Girar</th><td>A / D</td><td>Stick izquierdo</td></tr><tr><th>Pedalear / sprint</th><td>W / Shift</td><td>RT / RT + B</td></tr><tr><th>Frenar</th><td>S</td><td>LT</td></tr><tr><th>Saltar</th><td>Espacio (mantener)</td><td>A</td></tr><tr><th>Truco en el aire</th><td>K + dirección</td><td>X + stick</td></tr><tr><th>Golpear</th><td>J / L</td><td>LB / RB</td></tr><tr><th>Cámara</th><td>C</td><td>Y</td></tr></table>
-  <p>En cada hueco hay un puente seguro y una rampa con banderas naranjas, más rápida.</p>
+  <p>Los postes marcan la ruta: verde es segura, naranja es rápida, rojo es extrema y blanco une dos rutas. Ve detrás de un rival para ganar velocidad.</p>
+  <p>Una piedra pequeña solo te sacude. Te caes con un choque fuerte, un golpe de un rival o si sales del mapa.</p>
   <button class="go" data-go="back">Listo</button></div></section>
 <div id="load">Levantando la montaña…</div>
 <script type="module" src="src/main.js"></script>

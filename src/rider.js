@@ -17,9 +17,9 @@ const wheelGeo = (() => { const P = [], t = new THREE.TorusGeometry(.335, .042, 
   for (let i = 0; i < 9; i++) { const t = i / 9 * Math.PI * 2; P.push(tube([(i % 2 ? .03 : -.03), 0, 0], .004, [0, Math.cos(t) * .29, Math.sin(t) * .29], '#b9bec6', 3)); }
   const h = new THREE.CylinderGeometry(.035, .035, .1, 8); h.rotateZ(Math.PI / 2); P.push(paint(h, '#2b2d33')); const d = new THREE.CylinderGeometry(.085, .085, .008, 14); d.rotateZ(Math.PI / 2); d.translate(-.045, 0, 0); P.push(paint(d, '#8d939c')); return merge(P); })();
 
-export const COLORS = [['#d8231f', '#ffc22e', '#f39a12'], ['#1c5fd6', '#dfe9ff', '#1f9fe0'], ['#1e9a4a', '#f2f2ea', '#2fd06d'], ['#8a35c9', '#ffd7f4', '#c45bff'], ['#e8e4da', '#1b1c20', '#e3452f'], ['#f07a13', '#20242c', '#20c7c0']];
+export const COLORS = [['#d8231f', '#ffc22e', '#f39a12'], ['#1c5fd6', '#dfe9ff', '#1f9fe0'], ['#1e9a4a', '#f2f2ea', '#2fd06d'], ['#8a35c9', '#ffd7f4', '#c45bff'], ['#e8e4da', '#1b1c20', '#e3452f'], ['#f07a13', '#20242c', '#20c7c0'], ['#12b5b0', '#fff36b', '#ff5d8f'], ['#2a2d36', '#ff3d6e', '#b6ff3a']];
 export class RiderModel {
-  constructor(idx, skinTone = ['#c98e66', '#8a5a3c', '#e0ac85', '#6f452e', '#d7a07a', '#a87048'][idx]) {
+  constructor(idx, skinTone = ['#c98e66', '#8a5a3c', '#e0ac85', '#6f452e', '#d7a07a', '#a87048', '#8a5a3c', '#e0ac85'][idx]) {
     const [main, acc, bike] = COLORS[idx], dark = '#1d1f25';
     this.root = new THREE.Group(); this.pivot = new THREE.Group(); this.pivot.position.y = .9; this.root.add(this.pivot);
     this.rig = new THREE.Group(); this.rig.position.y = -.9; this.pivot.add(this.rig);
@@ -50,13 +50,15 @@ export class RiderModel {
     this.spin = 0; this.lean = 0; this.pitch = 0; this.bob = 0; this.fp = false;
   }
   addTo(g) { const m = M(g); this.body.add(m); return m; }
+  // solo los corredores cercanos proyectan sombra
+  setShadow(on) { if (this.sh !== on) { this.sh = on; this.root.traverse(o => { if (o.isMesh) o.castShadow = on; }); } }
   // primera persona: se ocultan cabeza y torso, quedan brazos y bici
   setFirst(on) { this.fp = on; this.head.visible = this.torso.visible = !on; for (const l of this.leg) l.up.visible = !on; }
   update(r, dt, yaw, pos, t) {
     const root = this.root, air = r.air, crash = r.state === 'crash' || r.state === 'fall';
     root.position.set(pos.x, r.y, pos.z); root.rotation.set(0, yaw, 0);
     const k = 1 - Math.exp(-10 * dt);
-    this.lean += ((crash ? 0 : -r.steer * (r.brake ? .5 : .36) * Math.min(1, r.v / 9)) - this.lean) * k;
+    this.lean += ((crash ? 0 : -r.steer * (r.brake ? .72 : .5) * Math.min(1, r.v / 9)) + (r.wob > 0 && !crash ? Math.sin(r.wob * 19) * r.wob * .32 : 0) - this.lean) * k;
     const pt = air ? Math.atan2(r.vy, Math.max(7, r.v)) * .55 : Math.atan(r.slope); this.pitch += (pt - this.pitch) * (1 - Math.exp(-(air ? 4 : 13) * dt));
     this.spin += r.v * dt / .36; this.rw.rotation.x = this.fw.rotation.x = -this.spin; this.crank.rotation.x = -r.crank;
     this.fork.rotation.y = crash ? .7 : -r.steer * .3;
